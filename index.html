@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Security Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🛡 SECUREX</h2>
+    <p class="small">SECURITY MONITORING</p>
+
+    <a class="active" href="#dashboard">Dashboard</a>
+    <a href="#activity">Activity Logs</a>
+    <a href="#alerts">Security Alerts</a>
+    <a href="#ips">IP Monitoring</a>
+    <a href="#reports">Reports</a>
+</div>
+
+<main>
+    <header>
+        <div>
+            <h1>Security Dashboard</h1>
+            <p>Website Security Monitoring System</p>
+        </div>
+        <div class="admin">👤 Admin</div>
+    </header>
+
+    <section id="dashboard">
+        <div class="cards">
+            <div class="card">
+                <p>Total Activities</p>
+                <h2 id="total">0</h2>
+                <span>Website events</span>
+            </div>
+            <div class="card">
+                <p>Security Alerts</p>
+                <h2 id="alertCount">0</h2>
+                <span>Detected threats</span>
+            </div>
+            <div class="card">
+                <p>Failed Logins</p>
+                <h2 id="failed">0</h2>
+                <span>Login attempts</span>
+            </div>
+            <div class="card">
+                <p>System Status</p>
+                <h2 class="safe">Active</h2>
+                <span>Monitoring enabled</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Security Activity Analytics</h3>
+            <canvas id="securityChart"></canvas>
+        </div>
+    </section>
+
+    <section id="activity" class="panel">
+        <h3>Website Activity Logs</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Activity</th>
+                        <th>IP Address</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="activityTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="alerts" class="panel">
+        <h3>Security Alerts</h3>
+        <div id="alertList"></div>
+    </section>
+
+    <section id="ips" class="panel">
+        <h3>IP Monitoring</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>IP Address</th>
+                        <th>Activity Count</th>
+                        <th>Security Status</th>
+                    </tr>
+                </thead>
+                <tbody id="ipTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="reports" class="panel">
+        <h3>Security Reports</h3>
+        <p>Download the currently displayed activity records.</p>
+        <button onclick="downloadReport()">Download CSV Report</button>
+        <button class="secondary" onclick="refreshData()">Refresh Data</button>
+    </section>
+
+    <footer>
+        Website Security Monitoring System | BCA Final Year Project
+    </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
